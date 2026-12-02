@@ -6,7 +6,7 @@
 <title>Boys &amp; Girls LM · Ropa de marca para bebés, niños y teens</title>
 <meta name="description" content="Ropa de marca para bebés, niños y teens, sobre pedido desde EE.UU. Pijamas navideñas para toda la familia, Ralph Lauren, Carter's, Cat &amp; Jack, GAP y más. Envíos a todo México.">
 <meta property="og:title" content="Boys &amp; Girls LM">
-<meta property="og:description" content="Pijamas navideñas para toda la familia y ropa de marca para bebés, niños y teens. Pedidos para Navidad hasta el 21 de noviembre.">
+<meta property="og:description" content="Pijamas navideñas para toda la familia y ropa de marca para bebés, niños y teens. Navidad: juguetes hasta el 4 de diciembre y ropa hasta el 8 de diciembre.">
 <meta property="og:image" content="https://www.boysandgirlslm.com/hero-jengibre.jpg">
 <meta property="og:url" content="https://www.boysandgirlslm.com/">
 <link rel="icon" href="logo.jpg">
@@ -32,9 +32,20 @@ img{display:block}
 <style>
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:84px}
+section[id],nav[id]{scroll-margin-top:84px}
+.menu-btn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #E2CBD4;border-radius:12px;background:#FFFFFF;color:#1E2433;cursor:pointer}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:4px 20px 14px;max-width:1200px;margin:0 auto;box-sizing:border-box;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#1E2433;font-size:.82rem;font-weight:600;text-align:center;line-height:1.2;scroll-snap-align:start}
+.cat img{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#FFFFFF;border:2px solid #FBE6EE}
+.cat:hover img{border-color:#A3134D}
 @media (max-width:640px){
-  .hero-img{height:340px!important}
-  header nav a:not(.nav-wa){display:none!important}
+  .hero-img{height:200px!important}
+  .menu-btn{display:inline-flex}
+  header nav{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:0!important;padding-top:6px}
+  header nav.abierto{display:flex!important}
+  header nav a{display:flex!important;padding:12px 4px;border-top:1px solid #F7EEF1;min-height:44px;box-sizing:border-box;align-items:center}
+  header nav a.nav-wa{justify-content:center;margin-top:8px;border-top:0;padding:10px 16px}
 }
 </style>
 </head>
@@ -43,7 +54,7 @@ section[id]{scroll-margin-top:84px}
 
 <div style="font-family: 'Work Sans', system-ui, sans-serif; color: #1E2433; background: #FFFAF7; min-height: 100%">
 
-<div style="background: #1F5136; color: #FFFFFF; text-align: center; font-size: 0.9rem; font-weight: 600; padding: 10px 16px; letter-spacing: 0.01em">Pedidos para Navidad hasta el <span style="text-decoration: underline; text-underline-offset: 3px">21 de noviembre</span> · Listos para envío el 10 de diciembre</div>
+<div style="background: #1F5136; color: #FFFFFF; text-align: center; font-size: 0.9rem; font-weight: 600; padding: 10px 16px; letter-spacing: 0.01em">Últimos días para Navidad: juguetes hasta el <span style="text-decoration: underline; text-underline-offset: 3px">4 de diciembre</span> · ropa hasta el <span style="text-decoration: underline; text-underline-offset: 3px">8 de diciembre</span></div>
 
 <header style="background: #FFFFFF; border-bottom: 1px solid #F0E3E8; position: sticky; top: 0; z-index: 5">
 <div style="max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
@@ -51,8 +62,11 @@ section[id]{scroll-margin-top:84px}
 <img src="logo.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover">
 <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.25rem">Boys &amp; Girls LM</span>
 </a>
-<nav aria-label="Principal" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600">
+<button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<nav id="menu-principal" aria-label="Principal" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600">
 <a href="#navidad" style="color: #1E2433; text-decoration: none">Navidad</a>
+<a href="https://catalogo.boysandgirlslm.com/juguetes" style="color: #1E2433; text-decoration: none">Juguetes</a>
+<a href="https://catalogo.boysandgirlslm.com/jellycat" style="color: #1E2433; text-decoration: none">Jellycat</a>
 <a href="#marcas" style="color: #1E2433; text-decoration: none">Marcas</a>
 <a href="#mama" style="color: #1E2433; text-decoration: none">Para mamá</a>
 <a href="#como-comprar" style="color: #1E2433; text-decoration: none">Cómo comprar</a>
@@ -63,6 +77,20 @@ WhatsApp</a>
 </div>
 </header>
 
+<div id="buscador"></div>
+<nav id="categorias" class="cats" aria-label="Categorías">
+<a class="cat" href="https://catalogo.boysandgirlslm.com/pijamas-navidenas"><img src="pijamas-fairisle.jpg" alt="" loading="lazy">Pijamas navideñas</a>
+<a class="cat" href="https://catalogo.boysandgirlslm.com/juguetes"><img src="lista-santa.jpg" alt="" loading="lazy">Juguetes</a>
+<a class="cat" href="https://catalogo.boysandgirlslm.com/jellycat"><img src="jellycat.jpg" alt="" loading="lazy">Jellycat</a>
+<a class="cat" href="https://catalogo.boysandgirlslm.com/john-deere"><img src="john-deere.jpg" alt="" loading="lazy">John Deere</a>
+<a class="cat" href="https://catalogo.boysandgirlslm.com/bebe"><img src="bebe.jpg" alt="" loading="lazy">Bebé</a>
+<a class="cat" href="https://catalogo.boysandgirlslm.com/nina"><img src="nina.png" alt="" loading="lazy">Niña</a>
+<a class="cat" href="https://catalogo.boysandgirlslm.com/nino"><img src="nino.png" alt="" loading="lazy">Niño</a>
+<a class="cat" href="#marcas"><img src="marca-ralph-lauren.jpg" alt="" loading="lazy">Marcas</a>
+<a class="cat" href="#mama"><img src="beauty.jpg" alt="" loading="lazy">Para mamá</a>
+<a class="cat" href="https://catalogo.boysandgirlslm.com/decoracion-navidad"><img src="deco-navidad.jpg" alt="" loading="lazy">Decoración</a>
+</nav>
+
 <section style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 8px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <span style="align-self: flex-start; background: #FBE6EE; color: #A3134D; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px">Navidad 2026</span>
@@ -70,9 +98,9 @@ WhatsApp</a>
 <p style="margin: 0; font-size: 1.08rem; line-height: 1.55; color: #4A4F5C; max-width: 34rem">Pijamas navideñas para bebé, niños, mamá y papá en el mismo print. Más de 13 prints para elegir, y ropa de temporada de las marcas que más te gustan.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="https://catalogo.boysandgirlslm.com/pijamas-navidenas" style="background: #A3134D; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 15px 24px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ver pijamas navideñas</a>
-<a href="#marcas" style="background: #FFFFFF; color: #1E2433; text-decoration: none; font-weight: 700; padding: 15px 24px; border-radius: 12px; border: 1.5px solid #1E2433; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ver todo el catálogo</a>
+<a href="#navidad" style="background: #FFFFFF; color: #1E2433; text-decoration: none; font-weight: 700; padding: 15px 24px; border-radius: 12px; border: 1.5px solid #1E2433; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ver todo el catálogo</a>
 </div>
-<p style="margin: 0; font-size: 0.9rem; color: #4A4F5C">Aparta con tu primer pago · Pedidos para Navidad hasta el 21 de noviembre</p>
+<p style="margin: 0; font-size: 0.9rem; color: #4A4F5C">Aparta con tu primer pago · Navidad: juguetes hasta el 4 de dic, ropa hasta el 8 de dic</p>
 </div>
 <a href="https://catalogo.boysandgirlslm.com/pijamas-navidenas" style="flex: 1 1 380px; min-width: 0; display: block; border-radius: 20px; overflow: hidden">
 <img src="hero-jengibre.jpg" alt="Familia con pijamas navideñas de galleta de jengibre" class="hero-img" style="width: 100%; height: 520px; object-fit: cover; object-position: center 0%">
@@ -99,7 +127,7 @@ WhatsApp</a>
 <section id="navidad" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 24px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
 <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 2rem">Especial Navidad</h2>
-<span style="font-size: 0.92rem; color: #1F5136; font-weight: 700">Pide antes del 21 de noviembre</span>
+<span style="font-size: 0.92rem; color: #1F5136; font-weight: 700">Juguetes hasta el 4 de dic · ropa hasta el 8 de dic</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
 <a href="https://catalogo.boysandgirlslm.com/pijamas-navidenas" style="text-decoration: none; color: #1E2433; background: #FFFFFF; border-radius: 18px; overflow: hidden; border: 1px solid #F0E3E8; display: flex; flex-direction: column">
@@ -235,7 +263,7 @@ WhatsApp</a>
 <div style="display: flex; gap: 14px"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #F7C6D9; color: #1E2433; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div><div style="font-weight: 700">Envía tu pedido por WhatsApp</div><div style="font-size: 0.92rem; color: #D5D9E2; margin-top: 4px">Te confirmamos disponibilidad y aparta con tu primer pago</div></div></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<a href="#marcas" style="background: #F7C6D9; color: #1E2433; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Empezar a elegir</a>
+<a href="#categorias" style="background: #F7C6D9; color: #1E2433; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Empezar a elegir</a>
 <a href="https://catalogo.boysandgirlslm.com/politicas#pagos" style="font-size: 0.92rem; color: #F7C6D9">2 pagos, o hasta 4 quincenas con 3 artículos o más · ver sistema de pagos</a>
 </div>
 </div>
@@ -307,5 +335,12 @@ WhatsApp</a>
 
 </div>
 
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-principal');if(!b||!n)return;
+function set(o){n.classList.toggle('abierto',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');}
+b.addEventListener('click',function(){set(!n.classList.contains('abierto'));});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});})();
+</script>
+<script src="https://catalogo.boysandgirlslm.com/buscador.js" defer></script>
 </body>
 </html>
